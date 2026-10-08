@@ -130,17 +130,21 @@ A few choices that make this Skill different from generic AI summarizers — and
 
 **What it means for you**: the notes you get back will be longer than you expect. A 2-hour podcast won't give you a 200-word summary — it'll give you a 3000–5000 word note.
 
+(Publishing Mode takes this one step further: it cuts at the **topic** level, never at the sentence level. Once a topic is kept, it gets the full background, causal chain, people, and terms — longer over tighter.)
+
 **Why**: most AI summarizers default to compression — squeezing 2 hours into 5 bullet points. The information survives, but **everything that made the content worth listening to is gone**: the story that made you stop and think, the line you wanted to screenshot, the number that gave you an aha moment. Those details are *the actual reason* you spent 2 hours on it.
 
 > **A note you'll re-read in 3 months is worth more than a summary you'll glance at once.**
 
-### 2. Quotes wrapped in a "sandwich", not dropped raw
+### 2. Quotes dissolved into the prose, no editor in the article
 
-**What it means for you**: in Publishing Mode, every quote shows up wrapped in two editorial sentences. Before: a one-sentence lead-in. The quote itself. After: a one-sentence interpretation telling you why it matters.
+**What it means for you**: a Publishing Mode draft reads as a complete long-form article, not an interview transcript. The guest's sharpest lines are carried inline, with only 2–4 blockquotes per piece for the lines that really sting. No "X said:" reporting scaffolding, no editor's notes, no closing editor's reflection, no value judgments the speaker didn't make. The piece ends on the content's own strongest point.
 
-**Why**: ever read articles that stitch quotes together? They read like subtitles — line after line, no one guiding you. You forget them immediately because **there's no one with judgment helping you understand**.
+**Why**: articles that stitch quotes together read like subtitles, and articles interrupted by editorial commentary blur what the speaker said versus what the note-taker added. A good long-read lets the reader follow the source's own reasoning: premise before claim, with each conclusion sitting next to its support.
 
-A good long-form note reads like a friend sitting next to you, first telling you "pay attention here," then letting you hear the line, then telling you "this is the key." That's the sandwich.
+**Where does fact-checking go?** Population limits of a study, design weaknesses, claims that couldn't be verified — these go in the delivery message to you, not in the article, so you decide whether to cut, soften, or keep.
+
+For Chinese output, Publishing Mode also runs `humanizer-zh` by default to strip common AI-writing tells.
 
 This is why the Skill works especially well on conversational content — podcasts, interviews, video transcripts.
 
@@ -186,7 +190,20 @@ In short: **Karpathy describes 6 components. This Skill handles the most-overloo
 
 ## Roadmap
 
-**v1.0.2 (current)**
+**v1.4.0 (current)**
+
+Compared with v1.0.2, Publishing Mode's writing rules are much stricter:
+
+- Quotes are dissolved into the prose, with only 2–4 blockquotes per piece and no attribution lines; "X said:" reporting scaffolding is banned
+- No editorial voice anywhere in the article (no editor's notes or closing reflection); ends with `The end.`; evidence concerns move to the delivery message
+- New writing rules: premise before claim, show the judgment logic, keep conclusions next to their support, section openings and seams
+- Content is cut topic-by-topic; kept topics are never compressed at the sentence level
+- Chinese punctuation conventions
+- Chinese Publishing Mode runs `humanizer-zh` by default
+
+> Note: the Publishing Mode examples in `examples/` were generated with v1.0.2 and still contain the editorial style that v1.4.0 removed. They will be refreshed in a later version.
+
+**v1.0.2**
 
 - Knowledge Mode + Publishing Mode
 - frontmatter (with `summary_for_index` / `concepts_to_create` fields that map to Karpathy's LLM Wiki workflow)
@@ -194,7 +211,7 @@ In short: **Karpathy describes 6 components. This Skill handles the most-overloo
 - SRT / PDF / web / YouTube (via third-party transcripts) input
 - Bilingual README
 
-**v1.1 (planned)**
+**Next (planned)**
 
 - Refine prompts and error handling based on early user feedback
 - More input sources (e.g., end-to-end audio file → transcription → digestion)

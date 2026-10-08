@@ -1,6 +1,6 @@
 ---
 name: content-digestion
-version: 1.0.2
+version: 1.4.0
 author: Vinson Liang
 license: MIT
 description: A Claude Skill that digests long-form content (podcasts, videos, articles, transcripts) into structured notes. Two modes — Knowledge Mode (archive into your knowledge base) and Publishing Mode (turn into a long-form read or shareable post). Output language follows the user's conversation language. 把任何长内容（文章、播客、视频文字稿、网页）消化成结构化笔记。两种模式：沉淀模式（存进知识库以后用）/ 发布模式（现在快速读完，或整理成可发布的长文）。输出语言根据用户对话语言自动判断（中文 / 英文 / 任何语言均可）。Triggers when the user provides a URL, pastes a transcript, uploads a file, or asks to digest, summarize, take notes on, or process content. 也适用于「帮我消化这个内容」「整理成笔记」「把这篇文章变成笔记」等场景。
@@ -458,6 +458,19 @@ others) will understand it.
 
 ## Mode 2: Publishing Mode 发布模式
 
+**Self-check before delivering (Chinese output).** Run these in order; each one has cost a real round of revision:
+
+1. Name the through-line in one sentence. Do all headings serve it, and do they repeat its concrete anchor?
+2. Is every kept topic explained in full — background, causal chain, who each person is, what each term means?
+3. Does any section define its central concept later than its second paragraph?
+4. Did any English metaphor or idiom get translated literally?
+5. Is there a period sitting where a colon, 「比如」, or 「因为」 belongs?
+6. Are there 2–4 blockquotes on the sharpest lines, and no attribution lines under them?
+7. Is any paragraph longer than three sentences?
+8. Are there three or more parallel items running as prose that should be a bullet list?
+9. Count the tidy aphoristic closers and the 「不是 X，是 Y」 constructions. Are they mostly the speaker's, or mostly yours?
+10. Any 拆／拆解, any 「国内对照」 sidebar, any editor's voice?
+
 **Goal**: turn long content (a 2-3 hour podcast/video, or a long article) into a long-form note with structure, logic, and human warmth.
 
 **Use cases**:
@@ -468,20 +481,32 @@ Both use cases share the same output format.
 
 ### Article structure
 
+**Title (取标题)**:
+- The title is not a neutral description of the topic — it should be a **punchline-style, one-line hook** that lands instantly. Mine it from the sharpest quote or the most counterintuitive idea in the content, not from a generic "X talks about Y" summary.
+- Good: 「你没有毛病：对一个不正常的世界，焦虑是正常反应」 / 「扳机很小，子弹是你自己装的」. Weak: 「Gabor Maté 谈创伤与压力」.
+- **Offer the user several title directions to choose from, don't just pick one.** Give 3–6 candidates spanning different angles (the core thesis, the most vivid metaphor, the most quotable line), each able to stand alone as a hook. Let the user pick or ask for more variants before finalizing. If the user asks for more, give a longer list grouped by angle rather than a flat list, and say which two or three you'd pick and why.
+- **The title should name the piece's subject area, not only its punchline.** A title mined purely from the sharpest abstract line can leave a reader unable to tell what the piece is about. Where the piece sits in a recognizable vertical (marketing, health, investing, engineering), the vertical's keyword should normally appear in the title. Check candidates against this before delivering.
+- **Check the title against the body.** If the chosen line comes from a minor thread while 80% of the piece is a walkthrough, either flag the mismatch to the user or add a sentence in the body that earns the title.
+- When the title changes, rename the output file to match.
+
 **Opening intro section**:
-- One-sentence summary (what is this content)
-- Source citation + speaker/author intro (full name + short reference name to use throughout)
+- **Open with a bold one-line 「本期简介：」 / "In this episode:" lead**, placed directly under the title — one sentence stating who the guest is, where it's from, and the core topic. Format it bold, e.g.:
+
+  > **本期简介：** 创伤治疗专家 Gabor Maté 在播客《The Adversity Advantage》中，谈了为什么这个时代有这么多人焦虑、成瘾、迷失，以及创伤、压力与疗愈该怎么理解。
+
+- After that line, a fuller intro: source citation + speaker/author intro (full name + short reference name to use throughout the piece)
 - If the content is part of a series, note which part this covers
 - **Do NOT include a "one-sentence recommendation" section** (it feels stiff and breaks reading flow)
 
 **Body**:
 - Organized by **theme**, not by timeline (no chronological play-by-play)
 - Each theme section has clear sub-points
-- Speaker/author quotes interspersed throughout
-- Editor's transition sentences connect the sections
+- Quotes dissolved into the narration (see "Quote handling" below)
+- Sections connect through the argument itself, not through announced transitions
 
 **Ending**:
-- A short editor's reflection
+- End on the strongest substantive point of the content itself, then close with a plain `The end.` line
+- **Do NOT write a closing 「编者手记」/ editor's reflection.** See "No editorial voice in the article" below.
 
 ### Heading hierarchy
 
@@ -497,47 +522,114 @@ Both use cases share the same output format.
 
 **Principle**: use heading conventions natural to the output language. Don't force Chinese numerals into English notes or vice versa.
 
+**Every heading must serve the article's through-line.** Before writing headings, name the through-line in one sentence ("how she runs her business with 34 agents"). Then check: does the heading set, read top to bottom, read as seven angles on that one thing — or as seven unrelated topics? If the latter, rewrite.
+
+- **Repeat the through-line's concrete anchor across headings.** 「管着 34 个 agent，为什么她不用「管理」这个词」／「她每天给这 34 个 agent 派活，指令只有三个词」／「34 个 agent 的编制表，和两个人类公司不会设的岗位」. The repeated 「34 个 agent」 is what makes a table of contents legible at a glance.
+- **A heading summarizes what the section covers**, concretely enough that a reader scanning only headings knows what they'd get. 「三个词的 prompt」 is too thin; 「她每天给这 34 个 agent 派活，指令只有三个词」 is right.
+- A question mark is welcome: 「一个人带 34 个 agent，软件公司还有活路吗」「为什么越来越多年轻人得结直肠癌？」
+- Sub-headings follow the same rule one level down, and may state the section's finding when that finding *is* the topic: 「光是把 AI 团队搭起来，你就已经在前 1%」.
+- Avoid pure metaphor or suspense that leaves the reader unable to locate a section later ("颜色是一张成绩单", "她自己停掉的那件事")
+- Where a top-level heading contradicts the article title (title says 「她管着 34 个 Agent」, section one says she rejects the word 管理), that tension is usable — but flag it in the delivery message so the user chooses deliberately.
+
 ### Quote handling (the core technique)
 
-Quotes are what distinguish this kind of note from a generic summary. Rules:
+Quotes are what distinguish this kind of note from a generic summary — but in Publishing Mode they are **dissolved into the prose, not displayed in quote blocks**.
 
-- Use blockquote (`>`) to present the translated/transcribed original
-- Tag the speaker before the quote (using the short reference name set up in the intro)
-- **Before** the quote: a one-sentence editorial lead-in framing what's coming
-- **After** the quote: optional editorial interpretation or transition
-- Only put the **high-impact, emotionally-charged** passages in quote blocks — not every line
-- Translation preserves the speaker's tone and rhythm
+- **Default: carry the sharp line inline**, inside the sentence that needs it. Keep the speaker's rhythm and word choice; drop the packaging.
+- **Exception: 2–4 blockquotes (`>`) per piece, for the sharpest lines only.** On WeChat a quote block is a visual rest stop and a scannable anchor — a reader skimming headings and quote blocks should still get the spine of the piece. Reserve them for the line that stings, the line that reverses expectation, or a short verbatim burst worth reading slowly.
+- **Never add a `—— [[Speaker]]` attribution line** under a quote block. That turns the piece into an interview transcript.
+- Never let quote blocks carry ordinary exposition. If the line reads fine as a normal paragraph, it is a normal paragraph.
+- Only the **high-impact, emotionally-charged** lines are worth either treatment — not every claim.
+- Translation preserves the speaker's tone and rhythm.
 
-**Example (Chinese output)**:
-
-```
-更年期专家 Dr. Haver 回忆起她做妇科实习医生时的经历：
-
-> 当我将这个病例向一位资深医生汇报时，他私下使用了「WW」
-> 这一缩写，意指"爱抱怨的女性"……其潜台词是：这是这个
-> 年龄段女性"正常会经历的情况"，医生实际上无法、也无需
-> 提供实质性的帮助。
-
-**当时她并未质疑这种解释，直到将近二十年后才意识到，
-这种思维方式已经深深嵌入整个医学体系之中。**
-```
-
-**Example (English output)**:
+**Do this**:
 
 ```
-Sinclair recalls the moment he received the photo from his lab:
-
-> I was in Australia — my home country — and I got a photo on my old
-> iPhone. It was a mouse that looked very uncomfortable, with a message:
-> "Problem — we have a sick mouse." I replied: "That's not a sick mouse,
-> that's an old mouse." That was the moment I knew the information theory
-> of aging was right.
-
-**That moment, captured in a single line, is what distinguishes a real
-discovery from incremental progress: he didn't see disease, he saw aging.**
+直觉既不好也不坏，它是一个生理信号，只传递一条信息：这件事的赌注比你以为的高。
 ```
 
-If the input is an article rather than a conversation, replace speaker quotes with key paragraphs from the author. Logic stays the same.
+**Not this**:
+
+```
+Pasricha 收尾的那句话是：
+
+> 你的肠道不是在替你写这个故事。它只是在请你把自己的故事读得更仔细一点。
+> —— Trisha Pasricha
+```
+
+#### No reporting scaffolding (CRITICAL)
+
+The single most common defect in this kind of draft is narrating **who said what to whom** instead of stating the content. The transcript's turn-taking is a fact about the recording, not information the reader needs.
+
+**Cut these**: 「X 说」「Y 追问」「Z 顺着说」「他的回答是」「她收尾的那句是」「主持人问了一个问题」「接下来才是转折」「她讲了一个例子」「节目最后，她的临别赠言是」 and every equivalent framing sentence.
+
+**Keep attribution only when** it genuinely changes how the claim should be weighed: a contested opinion, a first-person clinical anecdote, a disagreement between two speakers, or a claim whose credibility rests on who is making it.
+
+| Scaffolded (wrong) | Direct (right) |
+|---|---|
+| Mel 在这里问，需要装袋带去医院吗。Pasricha 的回答是拍照就够了。 | 如果遇到异常颜色，要记得拍照。 |
+| Pasricha 说这是好事，所有你没吸收掉的纤维都是送给微生物组的礼物。 | 所有你没吸收掉的纤维都是送给微生物组的礼物。 |
+| Mel 追问这是不是美国特有的问题。Pasricha 的回答是全球趋势。 | 这是一个全球趋势。 |
+
+The target register is **knowledge writing** — a knowledgeable person telling you how something works. Not a 记叙文, not meeting minutes, not a play-by-play of a conversation.
+
+If the input is an article rather than a conversation, the same rule applies: state what the piece establishes, don't narrate the author's moves through it.
+
+### Premise before claim (CRITICAL)
+
+The reader of an AI/tech piece is sophisticated but not omniscient. They know the field; they do not necessarily know the specific practice, product, or metric this particular source is built on. **Every load-bearing concept gets its premise stated before the first claim that depends on it.**
+
+Two failure modes, both common:
+
+**1. Using a term as if already introduced.** A section titled 「为什么冷邮件突然不好使了？」 assumes the reader knows what cold email is, who does it, and why anyone cares. State it first, in one sentence: what the practice is, who uses it, what it's for. Then make the claim.
+
+**2. Claims without a subject.** 「回复率一路在掉」 — whose reply rate? To what? Opening a section with a bare metric is the written equivalent of walking into a room mid-sentence. Name the thing, name the metric, then give the direction of movement.
+
+**3. Retrofitting the premise after the payoff.** Supplying missing background is only half the fix; if it lands *after* the sentence it was meant to support, the passage now doubles back and reads worse than before. Watch for this in two places especially:
+
+- **Directly under the 「本期简介」/"In this episode" lead**, which by design states the conclusion first. Everything after that line must move forward. Do not open the next paragraph with a rhetorical question restating what the lead just answered ("X 之后为什么轮到 Y？") — the reader was told the answer one line ago, so the question reads as the writer arguing with themselves.
+- **Anywhere a fix was applied in a later editing round.** When adding reasoning to an already-drafted passage, place it before the claim and re-read the whole run of paragraphs, rather than appending it where the note was made.
+
+The forward-moving shape for an intro is: an established fact, the consequence that follows from it, then what this piece therefore covers and how to read it. Attribution ("这是 X 定的调子") rides inside the consequence sentence; parked at the end of its own sentence it reads as an afterthought.
+
+| Missing premise (wrong) | Premise first (right) |
+|---|---|
+| 回复率一路在掉。 | 冷邮件是海外 B2B 最主流的获客方式之一：拿到一批陌生人的工作邮箱，直接发第一封推销信。这套打法正在失效，最直接的指标是回复率，也就是发出去的邮件里有多少人回，这个数字一路在掉。 |
+| 第一个 agent 要干的事就是把这个动作变成一条可以跟进的线索。 | 一个点赞本身没有任何营销价值。你不知道点赞的人是谁，也联系不上他。它要变成一条真正能用的线索，得跨过三道门槛：知道这个人是谁，拿到能联系上他的方式，以及有东西持续去跟进他。 |
+
+The test: read each section opening cold, as someone who skipped everything before it. If the first sentence presumes a fact the piece hasn't supplied, supply it.
+
+### Show the judgment logic, not just the conclusion (CRITICAL)
+
+The audience for this kind of note is people who **do things**. A bare conclusion reads as unearned to them, however correct it is. What makes a piece feel solid is the speaker's reasoning: the dimensions they weighed, the criteria they applied, the alternatives they rejected.
+
+While drafting, mark every sentence that states a judgment, and check the source for the reasoning behind it. If the source gave reasoning, **it is not optional material — it is the most valuable material in the transcript.** Cutting it to save length is the wrong cut.
+
+Specific patterns to preserve:
+
+- **Multi-leg arguments stay split.** If the speaker gives two independent reasons (cost *and* reliability), present them as two, labelled. Merging them into one paragraph turns an argument into an assertion with adjectives.
+- **Restore the parallel case.** Speakers often prove a heuristic generalizes by applying it to a second domain ("同一套只追离群值的判断他在投放上也用……"). That second case is what shows it's a method rather than a one-off. Keep it, compressed.
+- **Keep the decomposition that licenses the verdict.** "这个岗位已经死了" is only credible next to the five-step breakdown showing every step is now automated.
+- **Keep both lenses when the speaker gives two.** If they define a term once by function ("以活儿论") and once by construction ("代码 + 思考循环 + 数据流"), a note that keeps only one has thrown away the part that makes the definition usable.
+- **Spell out conversion logic.** "答案在 earned media 的账里" leaves the reader to derive the arithmetic. State it: the same impressions cost money on-platform, so organic impressions get valued at the same rate.
+
+**Where reasoning genuinely wasn't given, do not manufacture it.** State the claim plainly and flag it in the delivery message as an unsupported assertion. Inventing a derivation the speaker never made is the same failure as inventing a fact.
+
+### Conclusion and its support must be adjacent
+
+A verdict in section four whose supporting decomposition sits in section five is a structural defect, even though both are technically present. The reader hits the conclusion holding nothing.
+
+When theme-based reorganization separates a claim from its evidence, **move the evidence to the claim**, then rewrite the later section so it doesn't repeat what moved. Check for this specifically during the cut pass: for each bolded or emphatic judgment, confirm its support is in the same section, ideally the adjacent paragraph.
+
+### Section openings and seams
+
+Theme-based reorganization breaks the source's own connective tissue, so the draft must supply new connective tissue. Every section and sub-section opening does one of two jobs: it either says why this section exists now, or it states the premise the section rests on. A section that opens by simply starting is a seam.
+
+- **A definitional or conceptual section needs its reason for existing.** Dropping 「到底什么算 agent？」 between two build walkthroughs stops the reader cold unless the opening says why the distinction matters for what they're building.
+- **Parallel sections need their relationship stated.** Moving from the first approach to the second, name the trade-off between them rather than saying 「这是另一套」.
+- **Overview lists must map one-to-one onto the sub-headings that follow.** If the intro promises five steps, the five sub-headings should be recognizably those five steps, in that order, in matching words.
+- **Terms are defined where they're first used, not later.** If a term appears in a definition sentence, its own explanation follows immediately — not after an intervening paragraph on something else.
+- **Imported paragraphs need a connective clause.** A paragraph relocated from elsewhere in the transcript lands as a non sequitur unless one clause ties it to the argument around it.
 
 ### Bold emphasis logic
 
@@ -545,34 +637,97 @@ Use bold to give readers visual anchors:
 - Counterintuitive conclusions
 - Key data points and statistics
 - Core actionable advice
-- Editor's summary judgments
-- Particularly important sentences inside quotes
+- Particularly important sentences carried inline from the speaker
 
-### Editor's voice
+**Budget: roughly one bolded span per two or three sections of body text.** Bolding a sentence in every paragraph is itself an AI tell — it reads as a machine mechanically issuing one "key point" per unit. When nearly everything is anchored, nothing is. On a draft that has drifted, cut the bold count by half and keep only the lines a reader would quote.
 
-- Use transition phrases to connect sections: "换句话说" / "Put another way", "这又回到了前面讨论的……" / "This brings us back to..."
-- Occasionally include personal observations or recommendations
-- Tone: sincere but not preachy — "magazine long-form" feel
+### No editorial voice in the article (CRITICAL)
 
-### Content selection: preserve by default
+Publishing Mode output contains **no editor's voice at all**. This overrides any earlier version of this Skill that asked for 编者注 blocks, a closing 编者手记, or marked editorial asides in the body.
 
-**Default attitude is "preserve as much as possible"**:
+**Not allowed anywhere in the file**:
+- A closing 「编者手记」/ "Editor's reflection" section
+- Inline 「编者注」 blocks or bracketed editor commentary
+- Sentences that shift from "what X said" to "my read on this is…"
+- Cross-references to the user's other published pieces
+- Any value judgment, recommendation, or "what to take away" framing the speaker did not say
 
-- Human-color details, emotionally resonant moments — distill them in
-- Counterintuitive information, specific data, actionable advice — keep all of it
-- Only delete genuine repetition (where the same point is made multiple times); merge to avoid bloat
-- **Never write a dry "key points summary". Preserve the warmth and depth of the original content.**
+The article ends with the content's own strongest point, followed by `The end.`
+
+#### Evidence concerns go in the delivery message, not the article
+
+Evidence discipline still matters — it just lives outside the file. While drafting, keep checking claims against their actual evidence base, and put every concern in the **delivery message** for the user to see:
+
+- **State the boundary of a study's population.** If a finding comes from a specific cohort (one country, one age band, one sex), say so, and flag when the speaker generalizes beyond it. Common case: a result established in **male** subjects spoken about as if it applies to everyone.
+- **Flag study-design limits** that the speaker's confident delivery obscures — cross-sectional data presented as causal, a single-lab result, reverse causation left unaddressed.
+- **Flag claims you could not verify**, and claims whose only source is the speaker's own telling.
+- **Flag where a guideline or consensus statement is being paraphrased loosely**, and give the more accurate reading.
+- **Distinguish what the speaker proved from what the speaker asserted.**
+- Keep this stance even when you agree with the speaker.
+
+Example delivery note:
+
+> 发布前有几点需要你知道：
+> - 所有流行病学数字都是美国样本，中国数据不同
+> - 手机与痔疮那项研究是横断面研究、出自她自己实验室，反向因果同样成立
+> - 「AGA 不推荐益生菌」的准确含义是证据不足以普遍推荐，不等于无效
+> - 测谎仪与小行星那段唯一信源是她本人讲述，未能核实
+
+Then let the user decide whether to cut, soften, or keep the passage. If the user removes something, don't reintroduce it later in the conversation.
+
+### Content selection: cut whole sections, don't polish everything
+
+Publishing Mode is **not** a "preserve as much as possible" mode. A first draft that covers everything is too long; the fix is amputation, not trimming. When in doubt, **cut short rather than cover completely**.
+
+**Priority targets for deletion — remove the whole section, don't shorten it**:
+- Sections only loosely connected to the article's main line, however interesting on their own
+- Metaphorical attribution / absolution passages (e.g. framing cancer risk as "stacking blocks") — decorative comfort, not information
+- The guest's account of their own methodology, career path, or how they came to study something
+- Rhetorical question sequences that build drama without adding facts ("如果我们一直搞反了呢？如果是……呢？")
+- Host reactions that merely confirm what the guest just said
+
+**Keep**: counterintuitive information, specific data, actionable advice, and the human-color details that make a fact stick.
+
+After cutting a section, **renumber all downstream sections and clean up every reference to the deleted content** in the intro and elsewhere — without being asked.
+
+**Never write a dry "key points summary".** Shorter means fewer topics covered, not thinner coverage of each.
+
+**Cut at the topic level, never at the sentence level.** Once a topic is kept, it gets the full treatment: the background that makes it make sense, every link in the causal chain, who each person is, what each term means, and how it connects to the topic before it. Compressing three reasoning steps into one sentence is the most common way a draft becomes unreadable — the reader stalls at exactly that sentence and cannot say why. When choosing between a longer explanation and a tighter one, choose longer. This is the one place where **宁长勿简** overrides brevity.
+
+Signals that a kept topic has been over-compressed:
+- A sentence that only makes sense if you already know the source ("已经解决的那一半靠触发" — a half of *what*?)
+- A conclusion presented without the premise that produced it ("有人来推她一把，她本可以做更大的事" — who, why, and why can't she do it herself?)
+- A named person, product, or framework introduced without saying what it is and why it appeared here
+- A coined concept (「软件工厂」, 「看门狗」) whose definition arrives several paragraphs after its first use
+
+**Definitions and conclusions go at the top of their section**, not at the end. If a section explains a coined concept, define it in plain language in the section's first or second paragraph, then use the example to confirm it. A reader who has to reach paragraph six to learn what the section is about has already left.
 
 ### Layout
 
-- Generous whitespace between paragraphs
-- Use lists only when necessary
+- **Short paragraphs — 1 to 3 sentences each.** This output is read on a phone in WeChat; a paragraph that runs six lines will be skipped. Break long reasoning into consecutive short paragraphs rather than one dense block.
+- **Leave natural room for images.** The user inserts illustrations captioned 「配图由 ChatGPT 制作」 at section transitions and after vivid passages. Don't write walls of text with no breathing point.
+- **Use a bullet list whenever three or more genuinely parallel items appear** — a three-tier taxonomy, three requirements, three options. Running them together as prose forces the reader to hold the parallel structure in their head. Everything else stays prose.
 - "Magazine long-form" reading feel, not "PowerPoint bullet dump"
+- **The em dash 「——」 is welcome for spoken rhythm and for a beat before a punchline** (「活主要不是人在干——」). What is banned is the *translated-English* insertion dash, the one wrapping a subordinate clause mid-sentence. Do not zero out em dashes as a de-AI reflex.
 - For Chinese output: insert spaces between Chinese and English characters (e.g., "Sinclair 提出" not "Sinclair提出")
 - For English output: standard English typography
 - First mention of proper nouns: provide original term parenthetically when crossing languages
 - **No horizontal dividers** (Markdown `---` or `<hr>`)
 - **Sections connect directly through headings**, no separator decoration
+
+#### Punctuation conventions (Chinese output)
+
+- **Quotation marks: use corner brackets 「」 (and 『』 for nested quotes), never straight double quotes `"` or curly quotes "".** This applies everywhere — body text, blockquotes, headings, the intro. Produce 「」 directly; do not emit straight quotes "to be fixed later."
+- Use full-width Chinese punctuation throughout: 。，、；：？！ — not their half-width ASCII counterparts. In particular, a half-width semicolon `;` or comma `,` sitting between two Chinese clauses is a defect; use ；／，.
+- Title and section headings follow the same quote convention (「」 not "").
+- **A period is a peer-level mark. Do not use it where the next sentence is subordinate to the previous one.** Removing colons and connectives is a common over-correction when stripping translationese; it flattens hierarchy and forces the reader to reconstruct the relationship. Before an example, a reason, or a list, keep the signpost:
+  - Example → 「就好像在说：」「比如」「她举的例子是……」「有一次，」
+  - Reason → 「因为」「得……才……」「图的就是」
+  - List → a colon, or 「放法很简单：」「先问自己三句话：」
+  - Wrong: 「听着就是直属经理在派活。Susie 你去那边，Betty 你去这边。」 The reader meets Susie with no idea who she is.
+  - Right: 「听着就是直属经理在派活，就好像在说：Susie 你去那边，Betty 你去这边。」
+- **Place a term's gloss before its first working use, not after.** Wrong: 「webhook 出过问题，那就学透这一次。webhook 就是两个系统之间传消息的那根管子。」 Right: 「比方说 webhook 出过问题，webhook 就是两个系统之间自动传消息的那根管子。这一次把它弄明白……」
+
 
 ### Output format
 
@@ -586,9 +741,22 @@ Use bold to give readers visual anchors:
 - Translate naturally — no literal/awkward translations. The note should read as if it were originally written in the output language.
 - **Quotes preserve tone and rhythm** — when translating a quote, the translated version should carry the same emotional weight and pacing as the original. Don't flatten Sinclair's "that's not a sick mouse, that's an old mouse" into "Sinclair confirmed the mouse showed signs of aging."
 - **Names**: keep proper names in their original script (English names stay in Roman letters even in Chinese notes; Chinese names stay in Hanzi even in English notes).
-- **Technical terms**: on first mention, provide the original term parenthetically — e.g., "表观基因组 (epigenome)" in a Chinese note about an English source, or "epigenome (表观基因组)" in an English note about a Chinese source. After first mention, use the natural form for the output language.
+- **Technical terms**: on first mention, provide the original term parenthetically — e.g., "表观基因组（epigenome）". After first mention, use the natural form for the output language.
+- **Gloss sparingly (Publishing Mode).** Explain only two things: (a) English abbreviations that mean nothing in the output language — "GI 门诊" must become "消化内科门诊"; (b) genuine specialist disease names a general reader would stall on, e.g. IBS. Do **not** gloss terms inferable from context (盆底, 憩室, 缺铁性贫血), institution names (Beth Israel), or a foreign drug brand's local equivalent. When unsure, leave it out — over-glossing pads the prose and condescends to the reader.
+- **Gloss by tier, not by language.** The question is not "is this word English?" but "would a competent reader of this piece stall here?" Three tiers:
+  - *Field-standard terms the audience already owns* — agent, prompt, API, ROI. No gloss. Glossing these is condescending.
+  - *Product- or workflow-specific jargon, especially mixed-script strings* — `profile post scraper`, `post reactions`, `post comments`, `catch-all`, `webhook`, `waterfall enrichment`, `CAN-SPAM`, `SDR`, `earned media`. These stall even expert readers, because they name one vendor's specific artifact. Say what it does in the output language first, then give the original term parenthetically once.
+  - *Terms the speaker invented or is using idiosyncratically* — 思考循环, 软件工厂. Define at first use, in the same paragraph.
+- **Do not add local-market mappings (「国内对照」 sidebars) unless the user asks for them.** They are the editor's voice wearing a label, and in practice they get deleted. If a mapping seems genuinely load-bearing, mention it in the delivery message and let the user decide — do not put it in the draft.
+- **Never translate an English metaphor, idiom, or proverb literally.** Translate what it *means*, in an expression the output language actually uses. The failure is invisible to the writer and obvious to the reader.
+  - `blow past their ceiling` → 不要写「冲破自己的天花板」（中文的「天花板」现指「顶级/最强」，语义已漂移，读者会卡）→ 「做成自己原本以为做不到的事」「把一个人的上限往上顶一截」
+  - `measure twice, cut once` → 不要直译 → 「地基铺一次，后面每个产品都省一次」
+  - `the first domino` → 「那个必须先起头的人」
+  - Keep an image only when it works without the reference behind it (「西班牙宗教裁判所那种，一盏强光打在脸上」 survives; the reader needs no history).
+- **"X is the new Y" is a positional claim, not an identity claim.** Rendering it as 「X 就是新的 Y」 creates a false equation, which will directly contradict the piece if the source elsewhere distinguishes X from Y. Translate the position: 「Y 之后，轮到 X 了」. Watch for the same trap in "the next X", "X eats Y", "X is dead".
+- **Attribute to the right speaker.** In multi-speaker sources the host's framing, the guest's claim, and a third party quoted by the guest are three different things. Check who actually said a line before attributing it, especially for the lines punchy enough to become the title. Misattribution is the same class of failure as invented content.
 - **Cultural references**: if the source uses a culturally-specific reference the target audience won't know, briefly explain it inline rather than removing it.
-- **Quote attribution**: speaker names in `> quote\n> —— [[Speaker]]` format work in any language.
+- **Quote attribution**: in Publishing Mode there is no attribution line, because there are no quote blocks — see "Quote handling".
 
 ---
 
@@ -601,16 +769,41 @@ Use bold to give readers visual anchors:
 3. Extract key quotes (Knowledge Mode: preserve original precision; Publishing Mode: pick the high-impact passages)
 4. Write editorial transitions and interpretations
 5. Mark key elements (Knowledge Mode: wikilinks + bold; Publishing Mode: bold)
-6. Write opening intro and closing reflection
+6. Write the opening intro (Publishing Mode: no closing reflection — end on content, then `The end.`)
 7. Knowledge Mode: generate frontmatter + Suggested Wiki Updates + Next steps
 8. Review: any repetition? any human-warmth details missed?
+9. **Publishing Mode: cut.** Re-read the draft asking which whole sections can go (see "Content selection"), then renumber and clean up references
+10. **Publishing Mode: strip reporting scaffolding.** Search the draft for 「说」「问」「追问」「回答」 and delete every framing sentence that isn't load-bearing
+11. **Publishing Mode: read the whole draft in the persona of its actual reader** — a practitioner in the piece's field, not a generalist. Read straight through and mark every place you stall: an undefined term, a claim with no premise, a verdict with no reasoning, a section that starts without saying why it exists, a paragraph that doesn't follow from the one above. Fix the seams; report the ones you chose not to fix and why. **After applying any fix, re-read the surrounding paragraphs in order** — a correct addition placed at the wrong point in the sequence creates a new seam, and repair rounds are where backward-running passages get introduced. **Run this pass before the humanizer pass** — humanizing a draft with broken joints just makes the breaks read more naturally
+12. **Publishing Mode: run the humanizer-zh pass** (see below) to strip AI-writing tells before delivery
+13. **Publishing Mode: write the delivery message** — evidence concerns and unverified claims (see "Evidence concerns go in the delivery message"), plus 3–6 title candidates for the user to choose from
+14. **Rename the conversation to the article's title**
 
 ### For article / webpage content:
 
 1. Read the full piece and understand the core arguments
 2. Decide whether to reorganize (if original structure is clear, keep it; otherwise reorganize by theme)
 3. Extract key paragraphs as quotes
-4. Other steps same as above
+4. Other steps same as above (including the Publishing Mode humanizer pass and aside review)
+
+### Humanizer pass (Publishing Mode, Chinese output)
+
+For Chinese Publishing Mode output, **apply the `humanizer-zh` skill as a standard finishing step**, not only when the user explicitly asks. The goal is to remove AI-writing tells before the piece is delivered. Focus areas that recur in this kind of note:
+
+- **Self-evaluating commentary** that pre-judges for the reader: 「全场最精彩的比喻」「那句最有分量的话」「让人心头一沉的数据」「特别真实的例子」「这是听众最想听的部分」. Cut these — let the quote or fact carry itself.
+- **Em-dash overuse (——).** Keep them for spoken rhythm and for a beat before a punchline; convert *translated-English insertion* dashes to commas or periods. Do not drive the count to zero — that is its own tell.
+- **Banned word: 拆／拆解.** Use 讲／说／走一遍／过一遍／报一遍／分成两半 instead. Same for the 剖析／梳理／解构 family — they read as knowledge-payment marketing.
+- **Tidy aphoristic closers, stacked.** Any single one is fine; four or five in a piece is a machine signature, because real writers don't land a symmetric punchline at the end of every paragraph. Count them and defuse the ones you invented (as opposed to the ones the speaker said).
+- **Negation parallelism (「不是 X，是 Y」).** Cheap-looking insight. Count them; keep only the ones that come from the source, rewrite the rest as plain statements.
+- **Over-colloquialism that tips into dialect.** 「盘子」「这口」「这码事」「肥」「狠」 read as regional and make the reader wonder where the writer is from. Colloquial means loosening written register, not swapping in a different vocabulary.
+- **Filler transitions / logical crutches**: 「接得很自然」「特意」「值得停一下」「由此引出」「这恰恰是」. Replace with plainer phrasing.
+- **Half-width punctuation** between Chinese clauses (`;` `,`) → full-width.
+- Rule-of-three padding, vague attribution, negation-parallelism, and the other patterns the humanizer-zh skill enumerates.
+
+Add to the focus list: **reporting scaffolding** (see "No reporting scaffolding") and **self-congratulatory glosses on the source** 「她的解释很有说服力」「我很喜欢这个比喻」「这是全场最放松的一段」. Both read as AI padding and both are cut.
+
+Humanizing must not flatten the speaker's own vivid phrasing. Strip *hollow* commentary; keep the concrete image, the number, and the sentence that stings.
+
 
 ---
 
