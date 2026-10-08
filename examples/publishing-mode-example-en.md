@@ -1,234 +1,246 @@
-# David Sinclair: Can Aging Be Reversed? After 8 Weeks, Cells Appeared 75% Younger in Tests
+# Aging Is Your Cells Forgetting Who They Are — and That Memory Can Be Restored
 
-A 2-hour conversation between Steven Bartlett and Harvard professor Dr. David Sinclair on The Diary of a CEO. Sinclair has spent 30 years studying aging at Harvard Medical School. In this episode he argues that aging is not wear-and-tear but a software problem — and that this software can now be rewritten. His lab is launching the first human age-reversal clinical trial this year.
+**In this episode:** Harvard geneticist David Sinclair joins The Diary of a CEO to lay out his information theory of aging: we grow old because our cells gradually lose the information that tells them what they are, that information has a backup, and the first human trial to restore it starts with curing blindness.
 
-This note covers the full episode. For brevity, I refer to David Sinclair as "Sinclair" and Steven Bartlett as "Bartlett" throughout.
+The episode came out in March 2026 and runs two and a half hours, hosted by Steven Bartlett. David Sinclair (Sinclair from here on) has spent 30 years at Harvard studying aging, longevity, and age reversal, and wrote the bestseller *Lifespan*.
 
----
+At the time of recording, his team had filed with the FDA and hoped to treat the first blind patient as early as the following month. What follows is organized by theme: why aging is an information problem, how the information gets restored, which diseases may go away with it, what you can do before any pill exists, and why Sinclair refuses to accept aging as just the way things are.
 
-## I. Aging is not wear-and-tear. It's a cellular identity crisis.
+## I. Aging is your cells forgetting who they are
 
-### 1. The information theory of aging: your body is a computer, and the software is corrupted
+### 1. Same DNA everywhere; the epigenome decides what each cell becomes
 
-Sinclair's central claim turns the conventional view of aging upside down. We tend to think aging is like a car wearing out — parts break, things accumulate damage, and eventually the system fails. Sinclair argues this is wrong. The hardware is actually fine. **The problem is the software.**
+Every cell in your body carries the same DNA. Of roughly 20,000 genes, a typical cell has about 15,000 switched on, and the difference between a nerve cell, a liver cell, and a skin cell comes down to *which* ones.
 
-> Every cell in your body has the same DNA. Your skin cell has the same DNA as your liver cell, as your brain cell. What makes them different is which genes are turned on and which are turned off. That's the epigenome — the software layer sitting on top of the DNA. And what we've discovered is that aging is the gradual loss of that information. The cells slowly forget which genes to read.
-> —— [[David Sinclair]]
+That choice is made by the epigenome, the control layer sitting on top of the DNA. Its main tool is DNA methylation: a tiny chemical tag (a methyl group, one carbon and three hydrogens) attached at specific spots to mark a gene as on or off. Cells set these tags in the womb and rely on them to remember what they are.
 
-**This is what he calls the information theory of aging.** It's not that the parts break down — it's that each cell forgets what it's supposed to be.
+The information theory of aging says those tags are nearly pristine when we're young and get steadily erased as we age. Sinclair's own skin cells, he says, are no longer as skin-like as they once were; they're drifting toward looking like nerve cells, and nerve cells toward looking like skin.
 
-### 2. Why does the software break? Chromosome breaks trigger a cascade
+So aging is an identity crisis: the cells forget what their job is. About 99.999% of the genes are still there and the molecule is intact. What's lost is the layer of instructions saying this gene should be on and that one should always stay off.
 
-If aging is information loss, what causes the loss? Sinclair traces it to a specific molecular event: chromosome breakage.
+### 2. When a chromosome breaks, the proteins guarding cell identity get pulled away
 
-When a strand of DNA breaks (which happens constantly — UV light, radiation, normal metabolism), the cell rushes proteins called sirtuins to the break site to help repair it. But here's the catch: those same sirtuins were doing another job before being pulled away. They were sitting on certain genes, keeping them silent — keeping each cell remembering which type of cell it was.
+The tags get lost because of a family of proteins called sirtuins. They have two jobs. Normally they sit on the DNA switching genes on and off, conducting the orchestra so each cell keeps its identity; when the DNA breaks, they rush off to repair it.
 
-> Every time a chromosome breaks, the sirtuins leave their post to fix the damage. Most of them come back. But not all of them. Over decades, you accumulate these tiny mistakes — not in the DNA itself, but in *which proteins are sitting where*. The cell starts to lose its identity.
-> —— [[David Sinclair]]
+The most dangerous emergency a cell can face is a broken chromosome. Left unfixed, the cell either turns cancerous or dies. By Sinclair's count, each cell has at least one such break a day, which adds up to around 20 trillion events in your body every day.
 
-**Aging, in this view, is the cumulative noise of millions of repair jobs over decades.**
+Each time, the sirtuins leave their posts to fix the break; most find their way back, some don't. Sinclair compares it to a game of ping-pong in which the sirtuins are the balls, hit over to the break and hit back, mostly landing where they should and occasionally not. Over decades, tick, tick, tick, that is aging.
 
-### 3. The ICE mouse experiment: manufacturing aging on demand
+### 3. The ICE mouse: aging made to order, just by distracting the cells
 
-This is the moment in the conversation that gives the whole theory teeth. Sinclair's lab built a mouse — they call it the ICE mouse (Inducible Changes to the Epigenome) — engineered so they could deliberately introduce small chromosome breaks, controlled by a switch.
+The cleanest test of the theory is to cause lots of chromosome breaks without causing mutations or cancer, and see whether the animal ages. About 12 years ago, Sinclair's lab built exactly that mouse and called it the ICE mouse, for Inducible Changes to the Epigenome.
 
-The breaks themselves were too small to damage the DNA — they healed perfectly. The only thing that changed was that the sirtuins kept getting pulled off their normal jobs to do repair work.
+They engineered mouse stem cells with a gene borrowed from a slime mold that cuts DNA whenever the animal is given tamoxifen, a chemotherapy drug. It only cuts; the cells then stitch the DNA back together with no mutations left behind.
 
-> We turned on the switch in young mice. And they aged. Their fur went grey. Their organs deteriorated. Their brains showed cognitive decline. Their hearts looked like old hearts. Everything that aging looks like — we caused it, just by triggering little repair jobs over and over.
-> —— [[David Sinclair]]
+After three weeks with the switch on, the mice looked completely normal. The lab placed bets. Some said the mice would die, some said cancer, a few said nothing would happen, and Sinclair was the only one who bet on aging.
 
-**They had manufactured aging in young mice, without any actual damage.** This is the proof that aging is information loss, not damage accumulation.
+About ten months later the treated mice were grey, frail, and had every disease of aging, 50% further along than their untreated twins. Sinclair was in Australia when a photo arrived on his phone with the message "Problem — we have a sick mouse." He wrote back:
 
-I want to pause on a moment from the episode that captures this discovery in a single line. Sinclair recalls receiving the photo from his lab:
+> That's not a sick mouse. That's an old mouse.
 
-> I was in Australia — my home country — and I got a photo on my old iPhone. It was a mouse that looked very uncomfortable, with a message: "Problem — we have a sick mouse." I replied: "That's not a sick mouse. That's an *old* mouse." That was the moment I knew the information theory of aging was right.
-> —— [[David Sinclair]]
+No mutations, just sirtuins repeatedly called away to do repairs, and the animals aged. It was the first evidence that the information theory of aging was right.
 
-**That moment, captured in a single line, is what distinguishes a real discovery from incremental progress: he didn't see disease — he saw aging.**
+### 4. Why evolution never fixed this
 
-### 4. The vinyl record analogy: the music is still there, you just can't read it
+Evolution is good at solving problems, but it never had a reason to solve this one, because our ancestors rarely lived long enough to grow old. Most prehistoric people died of famine, disease, or war, so selection favored surviving early and breeding fast. A mutation that let someone live to 90 was useless when they'd likely be dead at 30 or 40 anyway.
 
-If you've followed this far you might be wondering: if cells just *forget* which type they are, can they be reminded? Sinclair uses an analogy that makes the answer obvious.
+Remove predators, and longer lifespans do evolve. Put a species on an island with nothing hunting it, and within 20 or 30 generations it lives longer.
 
-> Think of an old vinyl record. The music — the original information — is still etched into the grooves. But over time, the record gets scratched, dust accumulates, and the needle picks up a noisy, distorted version of the song. That's aging. The information is still there. We just can't read it cleanly.
->
-> So the question becomes: can we polish the record? Can we get the original signal back?
-> —— [[David Sinclair]]
+The longest-lived organisms fit the pattern. Bristlecone pines live for thousands of years, some since the time of the pyramids, because they're poisonous and nothing eats them. Bowhead whales have no predators and have evolved remarkably stable epigenetic control; break the DNA of whale cells in a dish, and they still hold on to their identity.
 
-**And the answer, his lab discovered, is yes.**
+Humans no longer have predators either, and our lifespans are slowly evolving upward. It's just far too slow to help anyone alive now.
 
----
+## II. Can a cell's identity be restored? The first human trial starts with the eye
 
-## II. Age reversal: not science fiction. It's happening.
+### 1. The music is still there; the needle just can't read it
 
-### 1. From mice to humans: the first clinical trial launches this year
+Partway through the conversation, Steven hands Sinclair a vinyl record, and Sinclair scratches it on the spot. The record holds music, which, like DNA, is information; scratched, the needle skips, jumps to the wrong song, and sounds terrible.
 
-Sinclair's lab found that by activating three of the four "Yamanaka factors" — genes normally only active in embryonic development — they could effectively rewind the epigenetic clock in adult cells. The cells didn't turn into stem cells (which would be dangerous). They just remembered, again, which type of cell they were supposed to be.
+> The information, the beautiful music is there, but the ability to read it has been messed up.
 
-In old mice, this restored their vision. It restored cognitive function. It made organs younger.
+An old cell is that scratched record: the information is still in the DNA, but the cell no longer reads it correctly. What Sinclair's lab is trying to do is remove the scratches so the music of our youth can play again.
 
-> Up until now, this has all been mice. But this year — 2024 — we're starting the first human clinical trial. We're treating people with a disease that causes blindness in middle age. We'll inject these factors into the eye. If it works, they will see again.
-> —— [[David Sinclair]]
+He believes every old person carries a backup copy of their youthful information, and that it can be accessed. His team thinks it has largely found where that backup is stored, though they're keeping it secret for now.
 
-**The leap from "mouse experiment" to "human trial" is the leap that makes this episode different from every other longevity conversation.** This isn't speculation. The IRB has approved it. The patients are being recruited.
+So when he sees an old person on the street, he doesn't think of someone worn out and close to the end. He sees someone who needs a reset, with a young person inside waiting to come out again.
 
-### 2. Old mice live 100% longer
+### 2. Three genes, six to eight weeks, cells about 75% younger
 
-Sinclair shares one statistic that stops Bartlett mid-sentence:
+The tool is a set of three genes. Switched on in cells for six to eight weeks, they reset the cells' age by about 75%, apparently safely, and then stop. They don't rewind all the way to zero, which is the point; as Sinclair puts it, nobody wants to go back to high school.
 
-> In our experiments with old mice — already at the equivalent of 70 years old in human terms — when we extend their healthspan with these techniques, they live another full lifetime. Their total lifespan increases by 100%. And critically, they're not just living longer in a wheelchair. They're running on the wheel. They're mating. They're behaving like young mice.
-> —— [[David Sinclair]]
+In mice, his lab has used the approach on the brain, hearing, skin, and multiple sclerosis, and is now working on motor neuron disease (ALS). Each condition gets the same genes and the same kind of molecule: what cures blindness in mice also treats multiple sclerosis.
 
-**100% lifespan extension. Starting from old age. With the animal still functional, not bedridden.** If this transferred to humans, it would mean adding decades — not years — to a 70-year-old's life, with quality of life intact.
+An independent lab ran a bolder experiment with the technology. They injected the three genes into the bloodstream of very old, very frail mice, the equivalent of humans aged 80 to 85, and the animals' remaining lifespan went up by 100%.
 
-### 3. It's not a one-shot fix — you can reset repeatedly
+In human terms: if a 70-year-old has on average 10 years left, this would give them 20. And that study wasn't optimized at all. It was a Hail Mary injection to see what would happen.
 
-One of the most surprising findings: this isn't a single intervention. The cells can be reset over and over.
+The reset isn't a one-shot fix, either. Mouse eyes have been rejuvenated at least twice; there was no third round only because the mice died of old age first, with perfect eyesight. If resetting can be repeated like that, people could live dramatically longer.
 
-> We've reset the same mouse multiple times. The cells go back to a younger state, then they age again, and we reset them again. There's no apparent ceiling. As far as we can tell, you could potentially keep doing this indefinitely.
-> —— [[David Sinclair]]
+### 3. Why the eye goes first
 
-This changes the framing entirely. Aging stops being a one-way process and becomes something more like maintenance — periodic interventions that keep the system from accumulating drift.
+The eye wasn't chosen because it would respond best. It was chosen because it's an enclosed space, far safer than trying to rejuvenate the whole body on day one. A safety mishap in humans could set the field back years, so the first step has to be cautious.
 
-### 4. From gene therapy to a pill
+The target is the nerve cells at the back of the retina that come together to form the optic nerve. The eye is actually part of the brain, and in older people most of those nerves are still there; they've simply forgotten how to work.
 
-The current method requires gene therapy — injecting viral vectors that activate the Yamanaka factors. This is expensive, invasive, and not scalable to billions of people.
+The first conditions are glaucoma and eye stroke. Eye stroke can blind someone overnight, and there's currently nothing doctors can do; Sinclair says it's becoming more common because of Ozempic and similar weight-loss drugs, with about 30,000 cases a year in the US alone.
 
-But Sinclair's lab and others are now searching for **small molecules** that can do the same thing — drugs you could take orally.
+Delivery relies on a virus-like package called AAV2, which doesn't cause disease and isn't infectious. Proteins on its surface act like a postcode, steering it to a particular cell type; change them, and the same package goes to the liver or the brain instead. Producing the batch for this trial took about a year and roughly $10 million.
 
-> Our goal is a pill. Something you take once a month, or once a year, that resets the clock. We have early candidates. They work in mice. The path from molecule to pharmacy is long, but the molecule exists.
-> —— [[David Sinclair]]
+A quick jab into the eye, two seconds of discomfort, and the packages enter the retinal nerve cells and leave the three genes there permanently. The genes stay idle until the patient takes doxycycline, a common antibiotic used for malaria and Lyme disease, for about eight weeks.
 
-**This is where the timeline gets interesting.** A pill changes the economics entirely — from "treatment for the wealthy" to "public health intervention."
+Because the first trial treats patients rather than healthy volunteers, one or two people should show whether it works: their eyesight improves or it doesn't. If all goes well, the answer will be in by this time next year. In monkeys, the team has already restored sight to completely blind animals within about six weeks.
 
----
+### 4. From a $100,000 treatment to a $100 pill
 
-## III. Reverse aging, and disease disappears with it
+Gene therapy is expensive, possibly more than $100,000 per treatment. That's worth it for a blind patient and for a country, but it won't reach everyone, so Sinclair's goal is a pill that costs $100, cheap enough for someone in Kenya.
 
-Sinclair makes a radical claim that goes beyond longevity: **most diseases of old age are downstream of aging itself.** Reverse the aging, and the diseases vanish.
+The next generation is already in the lab: no genes, just a liquid that rejuvenates mice within four weeks of drinking it. Life Biosciences, the private company developing the pill, has used AI to screen about 8 billion candidate molecules and is down to three that work, now being tested at the bench.
 
-### 1. Cancer is also an identity crisis
+Mouse studies should show within a year or two whether they're on the right track. Getting a molecule into humans is still several years away.
 
-The standard view of cancer: a cell mutates, multiplies uncontrollably, becomes a tumor. Sinclair's view: yes, but the deeper cause is the same as aging — the cell forgot what it was supposed to be.
+## III. When cells remember who they are, the diseases of aging go too
 
-> A cancer cell is, fundamentally, a cell that has lost its identity. It used to be a liver cell or a breast cell, and it forgot. The same epigenetic noise that causes aging also causes cancer. They're the same root problem. So when we reset the epigenome, we don't just get younger cells — we may also get cells that remember they're not supposed to be cancers.
-> —— [[David Sinclair]]
+Sinclair calls this possibly the most important point of the whole conversation: **reverse aging, and the diseases of aging go away or are cured**, which in his lab includes many types of cancer.
 
-### 2. Female fertility can also be reversed
+### 1. Alzheimer's, heart disease, and cancer share one driver
 
-One of the most surprising results from Sinclair's lab: when they reset the epigenome in old mice, fertility came back. **Old female mice that were past reproductive age started ovulating again.** The same intervention that reversed aging in tissue also reversed reproductive aging.
+We treat these diseases separately, with different drugs, as if they had nothing to do with one another. Yet what drives much of them is aging itself. Someone who never aged would never develop Alzheimer's, even carrying the genes that predispose them to it.
 
-> If this transfers to humans, it would mean women in their 50s could become fertile again. The implications for women's health, for family planning, for the entire arc of female biology — they're enormous.
-> —— [[David Sinclair]]
+Young bodies repair themselves. Teenagers rarely have heart attacks, and young people rarely get cancer because the immune system finds and clears cancer cells. You and I have cancer cells right now and probably won't die of them next year, but that clearing ability fades as we get older.
 
----
+In the lab, putting human Alzheimer's genes into mice gives them dementia. Rejuvenate the brain of that mouse, treating aging rather than the disease, and the disease goes away.
 
-## IV. Why didn't evolution "fix" aging?
+### 2. Cancer is an identity crisis too
 
-If aging is reversible, why didn't natural selection eliminate it? Bartlett asks this question, and Sinclair's answer reframes how to think about evolution itself.
+If aging is a cellular identity crisis and cancer is as well, then whatever gets an old cell to switch the right genes back on should work on a cancer cell too. One of Sinclair's PhD students is testing that idea, and so far the majority of cancers grown in the lab die and shrink in animals once their age is reversed.
 
-> Evolution doesn't care about you living past your reproductive years. Once you've had kids and raised them, evolution has no incentive to keep you healthy. So aging isn't a bug — it's just an absence of selection pressure. We're not designed to age. We're just not designed *not* to.
-> —— [[David Sinclair]]
+Some of those cancer cells date back to the 20th century. Once the genes that belonged to their original tissue are switched back on, they kill themselves. This works with the same three genes used in the eye, and with the drinkable compound.
 
-**This is the key insight that opens the door to intervention**: aging isn't a deeply optimized biological process that we'd be foolish to interfere with. It's a side effect of the fact that nothing in evolution was actively keeping us young past 40. **Once humans take over the design problem ourselves, the constraints change.**
+Sinclair also has what he calls the geroncogenesis hypothesis: as we age, our metabolism moves closer to a cancer cell's, so cancer grows better in an old body than a young one. He doesn't claim this will cure all cancer. His view is that if we can rejuvenate the whole body, cancer stops being a major risk.
 
----
+### 3. Old female mice have healthy offspring again
 
-## V. What you can do right now to add 10-20 years
+The standard view is that women run out of eggs. Results from Sinclair's lab and a collaborating lab in Australia made him question that: female mice at 16 months, roughly a 65- to 70-year-old woman, long past breeding, had their ovaries rejuvenated with a chemical treatment and went on to produce healthy offspring with normal lifespans.
 
-The clinical trials and the pills are still years away. But Sinclair argues that **the lifestyle interventions available today can give you 10-20 healthy years** — and they all work through the same mechanism: triggering the body's "adversity mode."
+The result has been published and repeated many times; whether it works in women is something he's keen to test. His personal view is that the pressure to have children before 35 is extreme and unfair, and being able to have children in your 50s and 60s would be a great gift to humanity.
 
-### 1. Intermittent fasting: the simplest, highest-leverage change
+## IV. Helping cells forget less: six things to do before the pill arrives
 
-> If you're going to do one thing, do this: skip a meal a day. Eat in an 8-hour window. Don't eat for the other 16. This activates sirtuins — the same proteins we talked about earlier. It triggers your body's longevity programs. It is the single highest-leverage intervention you can make today, and it's free.
-> —— [[David Sinclair]]
+Age-reversal drugs are still years off, but most of your rate of aging is already in your hands. In Sinclair's words, **your DNA is not your destiny; the epigenome is**, and lifestyle accounts for 80 to 90% of how fast you age. If you don't live 10 to 20 years longer than your parents, something's wrong.
 
-**The mechanism**: when you fast, your body interprets it as "times are tough" — and switches into preservation mode, where sirtuins go to work on epigenetic maintenance instead of running off to fight repair jobs.
+Twin studies, mostly from Denmark, make the point: the identical twin who smokes, becomes obese, and spends time in the sun looks far older than the other. A long-term Harvard study of World War II veterans found that people who did these five things lived 14 years longer on average:
 
-### 2. Exercise: the goal is to be out of breath
+- Don't smoke, and avoid any kind of smoke in your lungs
+- Don't drink to excess; the current evidence says more than one glass a day is harmful
+- Eat well, don't overeat, and avoid ultra-processed food
+- Exercise
+- Have a reliable partner, or failing that, a pet
 
-Not just any exercise. Sinclair is specific: **the kind that makes you breathe hard**. High-intensity. Enough to feel uncomfortable.
+Conversely, anything that breaks DNA speeds aging: smoking, X-rays, CT scans, and frequent flying (cosmic rays at altitude). Sinclair also believes that blasting your ears at rock concerts makes the hair cells in your ears age faster, which is why some people go deaf early.
 
-> Walking is great for general health. But for longevity, you need exercise that puts you into oxygen debt — that makes your body think it's in survival mode. That's when the longevity genes turn on.
-> —— [[David Sinclair]]
+On top of those basics, these are the six things he prioritizes himself, with the first two in his own order of importance.
 
-### 3. The adversity principle: trick your body into thinking you're suffering
+### 1. Skip a meal: the easiest change with the biggest impact
 
-This is the unifying framework behind almost everything he recommends. **Your longevity systems only switch on when your body believes it's in danger.** So the lifestyle interventions all share one feature: they create controlled adversity.
+If he could pick only one thing, Sinclair would skip meals. A close second is exercise.
 
-- Fasting → "I'm starving"
-- HIIT → "I'm exhausted"
-- Cold plunges → "I'm freezing"
-- Saunas → "I'm overheating"
-- Spicy food → "I'm being attacked"
+Fasting works through the sirtuins. They can't do their job without a molecule called NAD, which is their fuel; we have plenty when young, but by around 50 it's down to half, because the body makes less and destroys it faster. Fasting raises NAD again, so the sirtuins work like they did in youth, guarding the epigenome and repairing DNA more effectively.
 
-> Your body has incredible self-repair capacity. But it doesn't deploy that capacity unless it thinks you need it. The trick of longevity is to convince your body, regularly and gently, that you need it.
-> —— [[David Sinclair]]
+"Breakfast is the most important meal of the day" was breakfast-cereal marketing from the early 20th century. If you're an adult and not hungry in the morning, there's no point eating.
 
-### 4. Sauna: the evidence is overwhelming
+Jumping straight to a 3 p.m. first meal is a recipe for quitting on day one, so he suggests building up slowly:
 
-> The Finnish data on this is remarkable. People who sauna 4-7 times a week have dramatically lower mortality from cardiovascular disease, dementia, all-cause mortality. We don't fully understand why yet, but the evidence is overwhelming. If you have access to a sauna, use it.
-> —— [[David Sinclair]]
+- Day one: skip breakfast, maybe with a snack mid-morning
+- A week later: no breakfast at all until lunch
+- Eventually: a very late lunch, or straight to dinner
+- Aim for 14 hours without food, or 16 for some people, five days a week
 
-### 5. What to eat: eat the rainbow, eat plants that have suffered
+Expect to feel hungry for the first two weeks. Sinclair himself tries to go three days without eating about once a month, because the deep clean-out of old and damaged proteins, called chaperone-mediated autophagy, only kicks in after two and a half to three days.
 
-This is one of the most counterintuitive recommendations in the episode. Sinclair argues that **the healthiest plants are the ones that grew under stress**.
+He isn't a fan of long-term keto. It helps with weight loss in the short term, but there's little evidence it promotes longevity; the evidence favors a lean, plant-focused diet that isn't overcooked or ultra-processed.
 
-> A grape grown in a perfect, irrigated, climate-controlled vineyard has fewer protective compounds than a grape grown on a hillside that had to fight for water. The stressed plant produces more polyphenols, more antioxidants — that's its defense against its own hostile environment. When you eat that plant, you're eating the molecules of its stress response. We call this xenohormesis: cross-species hormesis. The plant's stress becomes your medicine.
-> —— [[David Sinclair]]
+### 2. Exercise until you're out of breath: three times a week, five minutes at a time
 
-**Practical translation**: eat colorful plants, prefer wild or organic, don't be afraid of bitter foods. Bitterness often signals defensive compounds, which are exactly what you want.
+The bar is being so out of breath you can't easily hold a conversation, for at least five minutes, at least three times a week. Lifting weights without ever panting won't deliver the same benefit. Nobody knows exactly why, but long-lived people tend to do a lot of aerobic exercise.
 
-### 6. Pulse-dose your medications and supplements
+Strength training still matters. It protects mobility, strength, and balance against falls in later life, and supports hormones like testosterone.
 
-Don't take everything every day. **Vary it.** This is another expression of the adversity principle — keep the body slightly off-balance.
+### 3. Give your body some deliberate hardship
 
-> If you take the same supplement every day, your body adapts to it. The benefit decreases. Take it for a few weeks, stop for a few weeks. Or alternate. The variation keeps your systems responsive.
-> —— [[David Sinclair]]
+The first two habits share a principle called hormesis: what doesn't kill you makes you stronger and helps you live longer. Sinclair calls it adversity mode, as opposed to the abundance mode of modern life: popcorn, movies, wheels on your suitcase, sitting all day, air conditioning in summer.
 
-### 7. Sinclair's personal supplement stack
+Fasting, exercise, cold plunges, and saunas all mimic adversity without actually threatening your life. Your cells get worried that hard times might kill them, so they fight back, switching on repair systems, recycling systems, and DNA repair, and aging slows down.
 
-For transparency, here's what Sinclair himself takes (he emphasized this is what *he* does, not a prescription):
+Of these, saunas have the strongest evidence. Most Finnish homes have one, so researchers studied Finnish men, mostly businessmen, and found that those who didn't bathe regularly tended to die earlier, particularly from heart disease and cardiovascular events.
 
-- **NMN (nicotinamide mononucleotide)**: 1 gram in the morning. Boosts NAD levels, which decline with age and are crucial for sirtuin function
-- **Resveratrol**: 1 gram, taken with yogurt for absorption
-- **Metformin**: 1 gram in the evening (prescription, for blood sugar regulation)
-- **Vitamin D3, K2**: standard doses
-- **Statin**: low dose, for cardiovascular protection
-- **Aspirin**: low dose, for inflammation reduction
+Nobody really knows why. The theory Sinclair likes involves heat shock proteins, which switch on to defend cells when they sense heat. He doesn't have a sauna, but uses a very hot steam shower every day, and would choose a sauna if he could because it gets hotter.
 
-He also tracks his biological age regularly through blood-based tests.
+Cold plunges have much less data, with some evidence they help muscles recover after workouts. He used to do them, and even if they didn't make him live longer, he felt clearer and better in general.
 
----
+### 4. Eat plants that have had a hard life
 
-## VI. Youth is worth more than a billion dollars
+Plants contain molecules called polyphenols that animals don't make, so meat has none. Sinclair believes they switch on the sirtuins and two other pathways that regulate aging, mTOR and AMPK. If NAD is the fuel, polyphenols are the accelerator pedal.
 
-One of the most striking moments in the episode is when Bartlett asks: if you could become 10 years younger, what would you pay?
+That's why he rarely eats meat now. He used to think a meal wasn't a meal without a piece of meat, with the vegetables as decoration; now it's the other way round, and he rarely drinks alcohol either.
 
-Sinclair's answer is immediate.
+Plants get stressed too. Short of water or nutrients, or given too much or too little light, they defend themselves by making more polyphenols, and when you eat them you take in those defensive molecules. Sinclair calls it xenohormesis; it's the same idea as "eat the rainbow," since the most colorful foods tend to carry the most polyphenols.
 
-> I'd pay everything I have. And so would every billionaire I know. There is nothing more valuable than youth. People with money discover this in their 60s — they can buy a yacht, a house, a private jet, anything — except more time. **The thing that money cannot buy is exactly what we're trying to make buyable.**
-> —— [[David Sinclair]]
+The foods he recommends:
 
-**This is the line that reframes the whole conversation.** Longevity science isn't a niche interest for biohackers. It's the highest-value problem in medicine. Once a true age-reversal therapy exists, it will be the most demanded product in human history.
+- Blueberries: the purple comes from polyphenols, but they're not low in sugar, so a handful as a snack is plenty
+- Matcha: Japanese growers shade the tea plants before harvest, which stresses them into making extra chlorophyll and polyphenols. Drink it unsweetened; the sugary versions from coffee chains cancel out the benefit
+- Avocados: not especially high in polyphenols, but the fats keep you full and are anti-inflammatory
+- Extra virgin olive oil: contains omega-9, which also activates sirtuins, and cold-pressed, minimally processed oil is rich in polyphenols. Some mornings he takes a teaspoon mixed with resveratrol
+- Nuts: full of vitamins and minerals; one Brazil nut a day covers selenium. They're high in calories, so don't overdo them
+- Brussels sprouts: polyphenols plus sulforaphane, the sulfur compound behind the smell, which activates a stress-response pathway called NRF. Steam them rather than frying them to death, or take sulforaphane as a supplement
 
----
+Sinclair has changed his mind on red wine. One of his early papers sent red wine sales up 30%, and they stayed up; he now apologizes for having said a glass a day was healthy, has stopped drinking it daily, and gets red-wine polyphenols from pills and vegetables instead.
 
-## VII. What if we could choose our own age?
+The reason is that the evidence on alcohol is damning. In the UK Biobank, MRI scans showed that people who drank even slightly tended to have less grey matter.
 
-The episode ends with Bartlett asking the philosophical question: if all of this works — if pills exist, if reversal is routine, if death by old age becomes optional — what kind of world does that create?
+### 5. Pulse it: every other day can beat every day
 
-Sinclair's response is hopeful but not naive.
+Sinclair first noticed this with resveratrol, a polyphenol found in red wine. Fat mice on it got thinner, shed most of their diseases, and lived about 15 to 20% longer; normal mice given it every day lived only slightly longer, not significantly so; but old mice given it every second day lived significantly longer.
 
-> People worry about overpopulation, about boredom, about resources. I think these are solvable problems. The harder question is: what does it mean to have time? Most people, when they imagine more time, imagine more of the same. But more time gives you the chance to become a different person. To start over. To learn three new careers. To raise grandchildren and great-grandchildren and stay relevant in their lives.
->
-> The default future is that we age and decline and disappear. I'm not interested in that future. I'm interested in the one where we get to choose.
-> —— [[David Sinclair]]
+His guess is that a daily dose of a foreign substance may carry side effects that cancel out the benefit.
 
----
+Metformin is another example. Gym-goers on it manage fewer repetitions and end up with muscles about 5% smaller than those who don't take it, which he attributes to metformin interfering with how mitochondria produce energy, leaving you feeling a little weaker.
 
-**A word from the editor**: I came into this episode skeptical. Longevity is a field with a long history of overpromising. But what makes Sinclair different is the specificity. The mouse experiments are real. The clinical trial is real. The mechanisms are testable. Whether his timeline (a pill in a few years) holds up, no one knows. But the underlying claim — that aging is information loss, not damage — is the kind of reframe that opens up entirely new directions in medicine.
+So he takes metformin, or its natural counterpart berberine, every other day. On days he wants to train, he skips it in the hours before the workout and takes it afterwards, or skips that day altogether.
 
-The lifestyle takeaways alone are worth the 2 hours: fast, exercise hard, eat stressed plants, expose yourself to controlled adversity. None of it is novel by itself. What's novel is the unifying explanation for *why* it all works.
+### 6. The supplements he takes himself
 
-If you only remember one line from this episode, remember the one that started it all: **"That's not a sick mouse. That's an old mouse."**
+Sinclair is happy to experiment on himself but won't advocate anything not yet known to be safe, so he only disclosed the items he considers safe:
+
+- NMN: a precursor of NAD; swallowing a gram typically doubles the body's NAD. He and his 86-year-old father have taken it for over a decade
+- Resveratrol
+- Metformin or berberine, every other day
+- Spermidine: has extended lifespan in every animal it's been tested in, from worms to mice, and these days comes mostly from wheat germ. It stimulates autophagy, and he has some evidence it slows the loss of epigenetic information
+- Glycine: about 5 grams most days. Mice given it live longer; his guess is that glycine's role in one-carbon metabolism affects DNA methylation
+- Vitamin D with K2: vitamin D deficiency raises the risk of certain cancers, and K2 steers calcium into the bones rather than the arteries
+
+The rest is about his heart. He has naturally high cholesterol and high Lp(a), a protein that inserts itself into cholesterol particles and helps them lodge in arterial plaque; it matters as much as LDL cholesterol, yet hardly anyone gets tested.
+
+His Lp(a) runs around 30 or 40, while levels around 10 or below wouldn't worry a doctor, so he recommends everyone get it checked. For those two problems he takes:
+
+- A statin: since age 30, to lower LDL, long before any sign of heart disease. He wants LDL as low as possible
+- Baby aspirin: some doctors and medical bodies no longer recommend it for the average person, but with his cardiovascular risk he takes it most days
+- High-dose niacin (vitamin B3): half a gram a day, one of the few things known to lower Lp(a). It causes flushing, so he built up to it, and it helps to take it with aspirin; drugs to lower Lp(a) are in phase 3 trials, and until they reach the market, niacin is his stopgap
+
+## V. Why aging shouldn't be accepted: ten minutes in a 20-kilo vest
+
+Sinclair rejects the idea that aging is acceptable just because it's natural. To show why he's in such a hurry, he has Steven put on a weighted vest of about 20 kilos and a neck brace that limits how far he can turn his head.
+
+Within minutes, Steven can't find a comfortable way to sit.
+
+> Imagine feeling like that for a decade. That's old age.
+
+Real old age is worse. Most people in their 80s live with disease and pain, with every joint potentially aching; to simulate failing sight and hearing you'd need Vaseline on your eyes and plugs in your ears. Close your eyes and never be able to open them again, and you're where the blind patients in his trial are now.
+
+The governor of Massachusetts once wore an even heavier suit, weighted on the arms too, with earmuffs and covered eyes. After 15 minutes he was crying, not from pain; as he said on stage, it was the first time in his life he understood how his father felt.
+
+Asked how long he'd choose to live, Sinclair's answer is infinity. If you're healthy and surrounded by friends and family, there's no day, at 100 or 120, when you'd say you're ready to die tomorrow.
+
+When the vest finally comes off, Steven feels free, like he wants to jump. Sinclair hopes the technology works, because that could be what it feels like to be rejuvenated at 80.
+
+The end.

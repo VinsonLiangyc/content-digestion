@@ -4,7 +4,7 @@
 
 A [Claude Skill](https://www.anthropic.com/news/skills). Zero dependencies. Single markdown file.
 
-中文 · [English](./README_EN.md)
+[中文](./README.md) · English
 
 ---
 
@@ -38,7 +38,17 @@ This Skill makes it simple: hand Claude a piece of content, tell it whether you 
 - **For yourself**: read the essence of a 2-hour podcast in 10 minutes
 - **For an audience**: post directly to your social platforms or share with friends
 
-Both uses share the same output format: a magazine-style long-form note, organized by theme (not by timeline), preserving high-impact quotes and human details. **Output language automatically follows your conversation language with Claude** — talk to it in English, get English notes; talk to it in Chinese, get Chinese notes.
+Both uses share the same output format: a theme-organized piece of knowledge writing that reads like someone who knows the field explaining how something works, not like an interview transcript. In practice:
+
+- **Title**: a one-line hook mined from the sharpest quote or most counterintuitive idea in the source, which also names the subject area (health, marketing, investing…) so readers know what the piece is about
+- **Opening**: a bold "In this episode:" line directly under the title, one sentence on who the guest is, where it's from, and the core topic, followed by a fuller source and speaker intro
+- **Body**: organized by theme, not timeline; no "X said / the host asked" reporting, just the content; every key concept gets its premise before the claim that depends on it, the speaker's reasoning (what they weighed, what they ruled out) is kept, and each conclusion sits next to its evidence
+- **Ending**: lands on the content's own strongest point and closes with `The end.`; no editor's reflection
+- **Layout**: built for reading on a phone (WeChat-style): 1–3 sentence paragraphs, the 2–4 sharpest lines in blockquotes with no attribution line, room left for images at section breaks, no horizontal dividers; Chinese output uses 「」 quotes and full-width punctuation
+
+Along with the article, you get a delivery message: 3–6 title candidates from different angles to choose from, plus evidence notes (a study that only covered men, a claim whose only source is the speaker, something that couldn't be verified) so you decide what to cut, soften, or keep.
+
+**Output language automatically follows your conversation language with Claude** — talk to it in English, get English notes; talk to it in Chinese, get Chinese notes.
 
 → Full example (English): [`examples/publishing-mode-example-en.md`](./examples/publishing-mode-example-en.md) · Chinese version: [`examples/publishing-mode-example.md`](./examples/publishing-mode-example.md)
 
@@ -76,10 +86,12 @@ Paste any text into a conversation and say "help me digest this." If Claude asks
 ### 2. Hand Claude some content
 
 Any of these work:
-- Paste a transcript
-- Upload a PDF / TXT / SRT file
-- Send an article URL (Claude will fetch it)
-- Send a YouTube link (Claude will try to find a third-party transcript)
+- Paste a transcript or the full text of an article
+- Upload a PDF / TXT / DOCX / SRT file (bilingual SRT with alternating English/Chinese blocks works too)
+- Send an article or webpage URL (Claude will fetch it)
+- Send a YouTube or podcast link: if it can't be opened directly, Claude first searches for a third-party transcript (e.g. podscripts.co, youtubetotranscript.com); if none turns up, it tells you how to copy the transcript from YouTube's "Show transcript" or upload an SRT file
+
+**Output language**: follows the language you're chatting in, not the language of the source; an explicit instruction ("output in English", 「用中文消化」) always wins. When translating across languages, names stay in their original script, technical terms get the original in parentheses on first mention, and quotes keep the speaker's tone and rhythm.
 
 ### 3. Tell it which mode
 
@@ -110,17 +122,17 @@ Done.
 
 ## A real example
 
-The same source — David Sinclair's 2-hour interview on The Diary of a CEO about reversing aging — produces very different notes in the two modes:
+The same source — David Sinclair's two-and-a-half-hour interview on The Diary of a CEO about reversing aging — produces very different notes in the two modes:
 
 | | Knowledge Mode | Publishing Mode |
 |---|---|---|
 | Form | YAML frontmatter + body + Wiki Updates section | Magazine-style long form |
-| Length | ~3500 chars | ~5000 chars |
-| Focus | Structured, retrievable, precision on key data | Narrative flow, human warmth, quote tension |
+| Length | ~4,500 words (English) | ~4,200 words (English) |
+| Focus | Structured, retrievable, precision on key data | Clear through-line, complete premises and reasoning, easy to read on a phone |
 | Audience | Future-you / AI / your KB system | Now-you / your readers |
 | Destination | Obsidian / Notion / Apple Notes / fed to AI | Published or read on the spot |
 
-Both full examples are in [`examples/`](./examples/).
+Both full examples, in English and Chinese, are in [`examples/`](./examples/). They were generated with v1.4.0 from the episode's actual transcript.
 
 ## Design principles
 
@@ -130,7 +142,7 @@ A few choices that make this Skill different from generic AI summarizers — and
 
 **What it means for you**: the notes you get back will be longer than you expect. A 2-hour podcast won't give you a 200-word summary — it'll give you a 3000–5000 word note.
 
-(Publishing Mode takes this one step further: it cuts at the **topic** level, never at the sentence level. Once a topic is kept, it gets the full background, causal chain, people, and terms — longer over tighter.)
+(Publishing Mode works differently: it drops whole topics that sit off the main line, such as the guest's own career story, strings of rhetorical questions that only build drama, or host reactions that merely agree. But it cuts at the **topic** level, never at the sentence level. Once a topic is kept, it gets the full background, causal chain, people, and terms — longer over tighter.)
 
 **Why**: most AI summarizers default to compression — squeezing 2 hours into 5 bullet points. The information survives, but **everything that made the content worth listening to is gone**: the story that made you stop and think, the line you wanted to screenshot, the number that gave you an aha moment. Those details are *the actual reason* you spent 2 hours on it.
 
@@ -144,11 +156,24 @@ A few choices that make this Skill different from generic AI summarizers — and
 
 **Where does fact-checking go?** Population limits of a study, design weaknesses, claims that couldn't be verified — these go in the delivery message to you, not in the article, so you decide whether to cut, soften, or keep.
 
-For Chinese output, Publishing Mode also runs `humanizer-zh` by default to strip common AI-writing tells.
-
 This is why the Skill works especially well on conversational content — podcasts, interviews, video transcripts.
 
-### 3. Knowledge Mode notes are designed to be findable later
+### 3. Publishing Mode writes knowledge pieces, and checks itself before delivery
+
+**What it means for you**: the draft is ready to post. A reader who skips around won't get stuck: each section opens by saying why it's there or what it rests on, each specialist term is explained where it's first used, and every heading serves the same through-line, so the table of contents alone tells you what each part covers.
+
+**Why**: reorganizing an interview by theme makes it easy to leave a reader stalled on a sentence without knowing why: an undefined term, a conclusion with no premise, three reasoning steps squeezed into one line. So before delivery, Publishing Mode runs a fixed 10-point self-check, including:
+
+- Can the through-line be stated in one sentence, and does every heading serve it?
+- Is every kept topic explained in full, and is any central concept defined later than its section's second paragraph?
+- Was any English metaphor or idiom translated literally? Is a period sitting where a colon, "for example", or "because" belongs?
+- Are there 2–4 blockquotes with no attribution lines, no paragraph over three sentences, and bullet lists wherever three or more parallel items appear?
+- Are the tidy aphoristic closers and "not X, but Y" constructions mostly the speaker's, or mostly added in the edit?
+- Any editor's voice, local-market comparison sidebar, or banned framing words left in?
+
+For Chinese output, Publishing Mode then runs `humanizer-zh` by default to strip common AI-writing tells (self-evaluating commentary, em-dash overuse, stacked "not X, but Y" lines, dialect-tipping colloquialisms) while keeping the speaker's own vivid phrasing.
+
+### 4. Knowledge Mode notes are designed to be findable later
 
 **What it means for you**: Knowledge Mode notes start with `---`-wrapped metadata, and certain words in the body are wrapped in `[[wikilinks]]`. **These aren't decoration — they're how you'll find this note 3 months from now.**
 
@@ -201,7 +226,7 @@ Compared with v1.0.2, Publishing Mode's writing rules are much stricter:
 - Chinese punctuation conventions
 - Chinese Publishing Mode runs `humanizer-zh` by default
 
-> Note: the Publishing Mode examples in `examples/` were generated with v1.0.2 and still contain the editorial style that v1.4.0 removed. They will be refreshed in a later version.
+> Note: all four examples in `examples/` (Knowledge and Publishing Mode, English and Chinese) have been regenerated with v1.4.0 from the episode's actual transcript.
 
 **v1.0.2**
 
